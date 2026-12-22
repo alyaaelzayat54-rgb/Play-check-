@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="استبيان للأهل يساعد في التفريق بين الحركة الزيادة اللي محتاجة انتباه وبين الشقاوة والطاقة الطبيعية عند الأطفال من ٤ سنين فيما فوق، مع خطوات عملية وعلامات تستاهل رأي مختص.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="كثرة الحركة ولا شقاوة؟">
+<meta property="og:description" content="12 سؤال يساعدك تلاحظ الفرق، ونتيجة فيها خطوات عملية للبيت.">
+<title>كثرة الحركة ولا شقاوة؟</title>
+<style>
+  :root{
+    --bg:#f6f4ef;
+    --card:#fffdf9;
+    --ink:#22302f;
+    --muted:#6b7a78;
+    --line:#e4ded3;
+    --accent:#2f6f6a;
+    --accent-soft:#e7f0ec;
+    --warm:#b07a4a;
+    --warm-soft:#f7ecdf;
+    --shadow:0 1px 2px rgba(34,48,47,.05), 0 8px 24px rgba(34,48,47,.05);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic","Geeza Pro",Tahoma,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.75;
+    -webkit-text-size-adjust:100%;
+    padding:0 0 40px;
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px}
+  header.top{padding:26px 0 6px;text-align:center}
+  .kicker{
+    display:inline-block;
+    font-size:12.5px;
+    letter-spacing:.2px;
+    color:var(--accent);
+    background:var(--accent-soft);
+    border-radius:999px;
+    padding:4px 12px;
+    margin-bottom:12px;
+  }
+  h1{
+    font-size:25px;
+    line-height:1.4;
+    margin:0 0 8px;
+    font-weight:700;
+    letter-spacing:-.2px;
+  }
+  .sub{
+    margin:0;
+    font-size:14.5px;
+    color:var(--muted);
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    padding:18px 16px;
+    margin:16px 0;
+  }
+  .intro p{margin:0 0 10px;font-size:15.5px}
+  .intro p:last-child{margin-bottom:0}
+  .note{
+    font-size:13px;
+    color:var(--muted);
+    background:#f1eee7;
+    border-radius:12px;
+    padding:10px 12px;
+    margin:0;
+  }
+  .note strong{color:#4b5b59;font-weight:600}
+  .progress-box{position:sticky;top:0;z-index:5;padding:10px 0 8px;background:linear-gradient(var(--bg) 72%,rgba(246,244,239,0))}
+  .progress-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .bar{height:6px;background:#e6e1d7;border-radius:999px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .25s ease}
+  .q{padding:16px 0;border-bottom:1px solid var(--line)}
+  .q:last-of-type{border-bottom:none}
+  .q .num{
+    font-size:12.5px;
+    color:var(--accent);
+    font-weight:600;
+  }
+  .q .txt{display:block;font-size:16px;margin:2px 0 4px;font-weight:600;line-height:1.6}
+  .q .hint{display:block;font-size:13.5px;color:var(--muted);margin-bottom:10px;line-height:1.6}
+  .opts{display:flex;gap:10px}
+  .opt{
+    flex:1 1 0;
+    appearance:none;
+    border:1px solid var(--line);
+    background:#fbf9f4;
+    color:var(--ink);
+    font-family:inherit;
+    font-size:15px;
+    font-weight:600;
+    padding:11px 8px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .opt:active{transform:translateY(1px)}
+  .opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .opt[aria-pressed="true"]{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+  }
+  .opt.no[aria-pressed="true"]{
+    background:#8a6a4f;
+    border-color:#8a6a4f;
+    color:#fff;
+  }
+  .cta{
+    display:block;
+    width:100%;
+    margin:18px 0 6px;
+    appearance:none;
+    border:none;
+    border-radius:14px;
+    background:var(--accent);
+    color:#fff;
+    font-family:inherit;
+    font-size:17px;
+    font-weight:700;
+    padding:15px 16px;
+    cursor:pointer;
+    box-shadow:0 6px 16px rgba(47,111,106,.22);
+  }
+  .cta:disabled{background:#c9cfcb;color:#f3f4f2;box-shadow:none;cursor:not-allowed}
+  .cta.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);box-shadow:none;font-size:16px}
+  .hint-under{text-align:center;font-size:13px;color:var(--muted);margin:0 0 6px}
+  .result{display:none}
+  .result.show{display:block}
+  .verdict{
+    border-radius:16px;
+    padding:18px 16px;
+    margin:14px 0;
+    border:1px solid var(--line);
+    background:var(--card);
+    box-shadow:var(--shadow);
+  }
+  .verdict .tag{
+    display:inline-block;
+    font-size:12.5px;
+    font-weight:700;
+    padding:4px 11px;
+    border-radius:999px;
+    margin-bottom:10px;
+  }
+  .verdict h2{font-size:19px;margin:0 0 8px;line-height:1.5}
+  .verdict p{margin:0;font-size:15px}
+  .v-clear .tag{background:var(--accent-soft);color:var(--accent)}
+  .v-watch .tag{background:var(--warm-soft);color:var(--warm)}
+  .v-follow .tag{background:#f6e6e2;color:#a4553f}
+  .count{font-size:14px;color:var(--muted);margin:0 0 4px}
+  h3{font-size:16.5px;margin:0 0 10px}
+  ul.clean{list-style:none;margin:0;padding:0}
+  ul.clean li{
+    position:relative;
+    padding:0 22px 10px 0;
+    font-size:15px;
+    line-height:1.7;
+  }
+  ul.clean li:before{
+    content:"";
+    position:absolute;
+    right:4px;
+    top:11px;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  ul.clean li:last-child{padding-bottom:0}
+  .tips li:before{background:var(--warm)}
+  .small{font-size:13.5px;color:var(--muted)}
+  footer{
+    margin-top:22px;
+    text-align:center;
+    font-size:12.5px;
+    color:#8b9694;
+  }
+  @media (min-width:560px){
+    body{font-size:17px}
+    h1{font-size:29px}
+    .wrap{padding:0 22px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="kicker">دليل سريع للأهل</span>
+    <h1>كثرة الحركة ولا شقاوة؟<br><span style="font-size:17px;font-weight:600;color:var(--muted)">13 سؤال يساعدك تلاحظ الفرق</span></h1>
+    <p class="sub">للأطفال من ٤ سنين فيما فوق</p>
+  </header>
+
+  <div id="intro">
+    <div class="card intro">
+      <p>كل طفل بيتحرك كتير، وبيختبر، وبيعاند. ده جزء طبيعي من إنه بيكتشف الدنيا. وفي نفس الوقت فيه أطفال الحركة عندهم زيادة عن المتوقع لسنهم بشكل يفضل شهور، وبيأثر على نومهم وأكلهم ومدرستهم وعلاقاتهم.</p>
+      <p>الصفحة دي معمولة للأطفال من ٤ سنين فيما فوق، والأسئلة والأمثلة مكتوبة بحيث تنفع مع طفل في الروضة وطفل في أولى أو تانية ابتدائي.</p>
+      <p>الفرق بين الحالتين مش في كلمة «شقي» ولا «عنده فرط حركة». الفرق في حاجات ملموسة: السلوك بيحصل فين، ومن إمتى، وبيمنع الطفل من حياته اليومية قد إيه، وهل بيتغير لما الحدود تكون واضحة.</p>
+      <p>الأسئلة اللي تحت بتشوف الحاجات دي. جاوبي على قد اللي شوفتيه بنفسك في آخر فترة، ومفيش إجابة غلط. الوقت اللي هياخده حوالي دقيقتين.</p>
+      <p class="note"><strong>مهم:</strong> ده دليل توعوي يساعدك ترتب ملاحظاتك، ومش تشخيص، ومش بديل عن كشف مختص. لو عندك قلق على طفلك، استشيري مختص في أي وقت من غير ما تستني النتيجة.</p>
+    </div>
+  </div>
+
+  <div id="form">
+    <div class="progress-box">
+      <div class="progress-row">
+        <span id="progText">جاوبتي على 0 من 13</span>
+        <span id="progLeft">فاضل 13</span>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+
+    <div class="card" id="qlist"></div>
+
+    <button class="cta" id="submit" disabled>شوفي النتيجة</button>
+    <p class="hint-under">النتيجة بتظهر لما تجاوبي على الأسئلة كلها</p>
+  </div>
+
+  <div class="result" id="result">
+    <div id="resultBody"></div>
+    <p class="note" style="margin:16px 0 0"><strong>افتكري:</strong> النتيجة دي مجرد ملاحظة من إجاباتك النهاردة، وبتتغير مع الوقت والتجربة. مش تشخيص، ومش بديل عن رأي طبيب أطفال أو أخصائي نمو أو نفسية أطفال. ولو إنتي قلقانة، متستنيش نتيجة ولا وقت معين، استشيري مختص على طول.</p>
+    <button class="cta ghost" id="again">ابدئي من جديد</button>
+  </div>
+
+  <footer>معلومات عامة للأهل · مش تشخيص طبي</footer>
+</div>
+
+<script>
+(function(){
+  var QUESTIONS = [
+    {kind:"ind", w:3,
+     t:"الحركة الزيادة بتبان في كل مكان؟",
+     h:"في البيت، وفي المدرسة أو الحضانة، وعند الأقارب، ومع أي حد بيتعامل معاه، مش بس مع شخص واحد، ولا في وقت واحد."},
+    {kind:"ind", w:2,
+     t:"الموضوع مكمّل معاكي شهور؟",
+     h:"مش كام يوم بسبب تعب أو ظرف طارئ أو مشكلة في البيت. خدي في بالك آخر ٦ شهور."},
+    {kind:"ind", w:3,
+     t:"لو قارنتيه بأطفال في نفس سنه، الحركة عنده زيادة عنهم بشكل واضح؟",
+     h:"مش المقصود إنه الأشطر في الجري أو الأكثر حركة في الفصل. المقصود إن الفرق ده بيمشي معاه في كل مكان، وبيبان لأي حد بيشوفه مش إنتي بس."},
+    {kind:"ind", w:1,
+     t:"الحركة بتأثر على نومه أو أكله؟",
+     h:"بيقاوم النوم كتير، أو بيقوم بالليل، أو مش بيكمل أكلة، أو لازم يتحرك وهو بياكل."},
+    {kind:"ind", w:2,
+     t:"بتأثر على تعلمه أو على المدرسة؟",
+     h:"المعلمة بتقول إنه مش بيكمل النشاط، أو بيقوم من مكانه كتير، أو مش بيلحق مع الفصل، أو الواجب بياخد وقت طويل جدًا."},
+    {kind:"ind", w:1,
+     t:"بتأثر على علاقته بالأطفال التانية؟",
+     h:"بيخبط أو بيشد من غير ما يقصد، مش بيستنى دوره، والأطفال بتبعد عنه أو بتشتكي منه."},
+    {kind:"ind", w:1,
+     t:"بتخلي البيت في توتر أو خناق على طول؟",
+     h:"اليوم كله لاحقين وراه، أو حد في البيت زهق أو بقى بيزعق كل شوية."},
+    {kind:"ind", w:2,
+     t:"بيتصرف قبل ما يفكر وبيتعرض لإصابات كتير؟",
+     h:"بيجري في الشارع من غير ما يبص، بيطلع فوق حاجة عالية، بيقرب من حاجة سخنة. مش استهتار، هو بيعمل الحركة قبل ما يفكر فيها."},
+    {kind:"ind", w:1,
+     t:"صعب عليه يستنى دوره أو يستنى شوية؟",
+     h:"في الطابور، في اللعب، قبل الأكل، أو لما حد بيتكلم."},
+    {kind:"ind", w:3,
+     t:"لما تحطي حد واضح وثابت، السلوك مش بيقل؟",
+     h:"مش المقصود إنه يزعل أو يعيط. المقصود إنه حتى وهو عارف إن فيه عقاب، مش قادر يمسك نفسه."},
+    {kind:"calm",
+     t:"لما بياخد اللي عايزه أو ياخد انتباهك، الحركة بتخف؟",
+     h:"يعني الحركة ليها هدف: عايز حاجة أو عايز حد يبص له، وبتخلص لما ياخدها."},
+    {kind:"calm",
+     t:"لما بينزل يلعب بره أو يفضّي طاقته، بيهدى؟",
+     h:"الطفل اللي حركته مش في إيده مش بيهدى حتى بعد ما يجري ويلعب كتير."},
+    {kind:"neutral",
+     t:"بيقدر يقعد مركز على حاجة بيحبها وقت طويل؟",
+     h:"لعبة معينة، كرتون، حاجة بيحبها جدًا. خدي بالك: الطفل اللي عنده حركة زيادة كمان بيقدر يركز في حاجة بيحبها، فالإجابة دي لوحدها مش بتأكد حاجة ولا بتنفيها."}
+  ];
+
+  var TIPS = [
+    "خلي يومه فيه ترتيب ثابت: نفس وقت الأكل والنوم واللعب. الطفل اللي عارف اللي جاي بيحتاج يختبر أقل.",
+    "قبل ما تطلبي منه حاجة، قوليها مرة واحدة وأنتي بتبصي في عينه، وخليه هو يقولها بأسلوبه.",
+    "فضّي طاقته قبل المواقف اللي فيها قعدة: نص ساعة جري أو لعب بره قبل الأكل وقبل المدرسة.",
+    "قسّمي الطلب لحاجات صغيرة: «هات الجزمة» أسهل بكتير من «جهّز نفسك».",
+    "امدحي الحاجة اللي عملها في نفس اللحظة: «شكرًا إنك استنيت دورك». المدح المحدد بيفرق أكتر من «إنت شاطر».",
+    "وقت الأكل أو وقت أي حاجة عايزة تركيز، اقفلي التليفون والتلفزيون. المشتتات بتخلي الحركة أكتر.",
+    "خلي العقاب قصير وواضح ومتفق عليه من قبلي، وميكونش في لحظة عصبية.",
+    "اطلبي من المدرسة أو الحضانة ملاحظات مكتوبة عن يومه، عشان تعرفي السلوك بيحصل فين بالظبط."
+  ];
+
+  var answers = new Array(QUESTIONS.length).fill(null);
+  var listEl = document.getElementById('qlist');
+  var submitEl = document.getElementById('submit');
+  var progText = document.getElementById('progText');
+  var progLeft = document.getElementById('progLeft');
+  var bar = document.getElementById('bar');
+  var formEl = document.getElementById('form');
+  var introEl = document.getElementById('intro');
+  var resultEl = document.getElementById('result');
+  var resultBody = document.getElementById('resultBody');
+
+  function el(tag, cls, txt){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(txt !== undefined) e.textContent = txt;
+    return e;
+  }
+
+  QUESTIONS.forEach(function(q, i){
+    var row = el('div','q');
+    row.appendChild(el('span','num','سؤال ' + (i+1) + ' من ' + QUESTIONS.length));
+    row.appendChild(el('span','txt', q.t));
+    row.appendChild(el('span','hint', q.h));
+    var opts = el('div','opts');
+    ['نعم','لأ'].forEach(function(label, idx){
+      var b = el('button','opt' + (idx ? ' no' : ''), label);
+      b.type = 'button';
+      b.setAttribute('aria-pressed','false');
+      b.addEventListener('click', function(){
+        answers[i] = (idx === 0);
+        Array.prototype.forEach.call(opts.children, function(c, j){
+          c.setAttribute('aria-pressed', j === idx ? 'true' : 'false');
+        });
+        update();
+      });
+      opts.appendChild(b);
+    });
+    row.appendChild(opts);
+    listEl.appendChild(row);
+  });
+
+  function answered(){
+    return answers.filter(function(a){ return a !== null; }).length;
+  }
+
+  function update(){
+    var n = answered();
+    progText.textContent = 'جاوبتي على ' + n + ' من ' + QUESTIONS.length;
+    progLeft.textContent = n === QUESTIONS.length ? 'خلصتي' : ('فاضل ' + (QUESTIONS.length - n));
+    bar.style.width = (n / QUESTIONS.length * 100) + '%';
+    submitEl.disabled = n < QUESTIONS.length;
+  }
+
+  function buildResult(){
+    var score = 0, indYes = 0, indTotal = 0, calmYes = 0, calmTotal = 0, flagged = [];
+
+    QUESTIONS.forEach(function(q, i){
+      if(q.kind === 'ind'){
+        indTotal++;
+        if(answers[i] === true){ indYes++; score += q.w; flagged.push(q); }
+      } else if(q.kind === 'calm'){
+        calmTotal++;
+        if(answers[i] === true){ calmYes++; }
+      }
+    });
+
+    var tier;
+    if(score >= 11 + (calmYes * 2)) tier = 'A';
+    else if(score >= 8) tier = 'B';
+    else tier = 'C';
+
+    resultBody.innerHTML = '';
+
+    var box = el('div','verdict');
+    var tag = el('span','tag');
+    var h = el('h2');
+    var p = el('p');
+    var cnt = el('p','count','علامات لاحظتيها: ' + indYes + ' من ' + indTotal +
+      (calmYes > 0 ? ' · وحاجات مطمنة: ' + calmYes + ' من ' + calmTotal : ''));
+
+    if(tier === 'A'){
+      box.className = 'verdict v-follow';
+      tag.textContent = 'يستاهل رأي مختص قريب';
+      h.textContent = 'في علامات تستاهل إن مختص يشوف طفلك قريب';
+      p.textContent = 'اللي وصفته مش مجرد طاقة عالية في السن ده. العلامات اللي عندك بتظهر في أكتر من مكان، ومكمّلة وقت، وبتأثر على يومه وعلى البيت. ده مش معناه إن طفلك عنده حالة معينة، وده مش تشخيص. لكنه سبب كافي إنك تحجزي مع طبيب أطفال قريب، مش تستني لما يكبر.';
+    } else if(tier === 'B'){
+      box.className = 'verdict v-watch';
+      tag.textContent = 'بعض العلامات';
+      h.textContent = 'في بعض العلامات: راقبي وجرّبي شوية حاجات';
+      if(calmYes === 2){
+        p.textContent = 'في إجاباتك حاجات مطمنة كتير، وده بيميل للحركة الطبيعية في السن ده. بس فيه كمان علامات تستاهل إنك تراقبيها شوية بدل ما تسيبيها. جرّبي الخطوات اللي تحت لمدة ٤ لـ ٦ أسابيع، وشوفي الفرق.';
+      } else if(calmYes === 1){
+        p.textContent = 'في إجاباتك حاجة مطمنة، بس مش كفاية لوحدها. فيه كمان علامات تستاهل إنك تراقبيها شوية بدل ما تسيبيها. جرّبي الخطوات اللي تحت لمدة ٤ لـ ٦ أسابيع، وشوفي الفرق.';
+      } else {
+        p.textContent = 'إجاباتك فيها علامات بتستاهل انتباه، لكنها مش مكمّلة بالشكل اللي يخلي الأمر مستعجل. جرّبي الخطوات اللي تحت لمدة ٤ لـ ٦ أسابيع، وشوفي اللي بيتغير واللي بيفضل زي ما هو.';
+      }
+    } else {
+      box.className = 'verdict v-clear';
+      tag.textContent = 'في المتوقع للسن';
+      h.textContent = 'اللي وصفته أقرب لطفل عنده طاقة عالية، وده طبيعي في السن ده';
+      p.textContent = 'إجاباتك فيها علامات قليلة جدًا بتفرق، واللي وصفته شبه اللي بيحصل مع أغلب الأطفال في السن ده. مفيش حاجة النهاردة بتقول إن فيه مشكلة. لو فيه حاجات قليلة لاحظتيها، اكتبيها وراقبيها، وشوفي إذا كانت بتزيد ولا بتخف.';
+    }
+
+    box.appendChild(tag);
+    box.appendChild(cnt);
+    box.appendChild(h);
+    box.appendChild(p);
+    resultBody.appendChild(box);
+
+    if(flagged.length > 0){
+      var c1 = el('div','card');
+      c1.appendChild(el('h3', null, 'العلامات اللي لاحظتيها'));
+      var ul1 = el('ul','clean');
+      flagged.forEach(function(q){ ul1.appendChild(el('li', null, q.t)); });
+      c1.appendChild(ul1);
+      c1.appendChild(el('p','small','العلامات دي مش أعراض في حد ذاتها، ومش معناها إن كل واحدة فيها مشكلة. اللي بيفرق هو اجتماعها مع بعض، واستمرارها، وتأثيرها على يومه.'));
+      resultBody.appendChild(c1);
+    }
+
+    var c2 = el('div','card');
+    c2.appendChild(el('h3', null, 'جرّبيها في البيت'));
+    var ul2 = el('ul','clean tips');
+    var pick = (tier === 'C') ? TIPS.slice(0, 4) : TIPS;
+    pick.forEach(function(t){ ul2.appendChild(el('li', null, t)); });
+    c2.appendChild(ul2);
+    c2.appendChild(el('p','small','خلي الخطوات بسيطة وقليلة في نفس الوقت، وطبقيها كل يوم شوية. التغيير بيبان بالتكرار، مش بالحزم مرة واحدة.'));
+    resultBody.appendChild(c2);
+
+    var c3 = el('div','card');
+    c3.appendChild(el('h3', null, 'حاجة مهمة عن التركيز'));
+    c3.appendChild(el('p', null, 'لو طفلك بيقعد ساعات مركز على حاجة بيحبها، ده مش معناه إن كل حاجة تمام. الطفل اللي عنده حركة زيادة كمان بيقدر يركز طويل في حاجة بيحبها. والتركيز في حاجة واحدة لوحده مش بيأكد حاجة ولا بينفيها. اللي بيفرق هو باقي العلامات اللي فوق.'));
+    resultBody.appendChild(c3);
+
+    if(tier === 'A' || tier === 'B'){
+      var c4 = el('div','card');
+      c4.appendChild(el('h3', null, 'امتى تشوفي مختص'));
+      var p4 = el('p');
+      if(tier === 'A'){
+        p4.textContent = 'طبيب الأطفال هو أول خطوة، وهو اللي هيقولك لو محتاجة أخصائي نمو أو نفسية أطفال. خدي معاكي الملاحظات اللي كتبتيها هنا، وكام مثال حصل في البيت وفي المدرسة. الكشف المبكر بيفرق كتير، ومش معناه إن فيه مشكلة أكيدة.';
+      } else {
+        p4.textContent = 'لو جرّبتي الخطوات اللي فوق لمدة ٤ لـ ٦ أسابيع والعلامات لسه زي ما هي أو زادت، أو لو حسّيتي إن البيت تعب، أو لو المعلمة في المدرسة أو الحضانة قلقانة، الأفضل تحجزي مع طبيب أطفال. مش لازم تستني لحد ما يوصل لسن معين.';
+      }
+      c4.appendChild(p4);
+      resultBody.appendChild(c4);
+    }
+  }
+
+  submitEl.addEventListener('click', function(){
+    buildResult();
+    introEl.style.display = 'none';
+    formEl.style.display = 'none';
+    resultEl.classList.add('show');
+    window.scrollTo(0,0);
+  });
+
+  document.getElementById('again').addEventListener('click', function(){
+    answers = new Array(QUESTIONS.length).fill(null);
+    Array.prototype.forEach.call(listEl.querySelectorAll('.opt'), function(b){
+      b.setAttribute('aria-pressed','false');
+    });
+    update();
+    resultEl.classList.remove('show');
+    introEl.style.display = '';
+    formEl.style.display = '';
+    window.scrollTo(0,0);
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
